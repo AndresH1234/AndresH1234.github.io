@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrés Herrera, machine learning engineer</title>
+  <meta name="description" content="Machine learning and AI engineer in Birmingham. IEEE-published work on video crime detection, volatility forecasting and audio recognition.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23120f2e'/%3E%3Cpath d='M3 5h10M3 8h7M3 11h10' stroke='%23f2a03d' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#research">Skip to research</a>
+
+  <header class="top wrap">
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="name">
+      <h1 id="name">Andrés Herrera</h1>
+      <p class="lede">I build machine learning systems, from models that watch video or listen to chords to AI agents that answer questions from company data. I’m an AI/ML engineer studying for an MSc at the University of Birmingham.</p>
+
+      <div class="scope">
+        <div class="scope-screen">
+          <canvas id="spectrogram" role="img" aria-label="Spectrogram: time runs left to right, pitch bottom to top"></canvas>
+          <output class="readout" id="readout" aria-live="polite">Play a key or a chord</output>
+        </div>
+        <div class="chords" role="group" aria-label="Play a chord">
+          <button type="button" data-chord="48,52,55">C major</button>
+          <button type="button" data-chord="57,60,64">A minor</button>
+          <button type="button" data-chord="53,57,60">F major</button>
+          <button type="button" data-chord="55,59,62">G major</button>
+        </div>
+        <div class="keys" id="keys" role="group" aria-label="Piano keyboard, two octaves"></div>
+        <p class="note">The sound is analysed live with a Fourier transform in your browser. It is a demo of the problem behind my <a href="#music">chord recognition project</a>, not the trained network. You can also play with the A to K keys.</p>
+      </div>
+    </section>
+
+    <section id="research" class="block wrap">
+      <h2>Research</h2>
+      <article class="project">
+        <div class="text">
+          <h3><a href="https://ieeexplore.ieee.org/document/11304393">Deep learning and vision-based systems for crime detection and prevention in urban surveillance</a></h3>
+          <p class="meta">Published by IEEE, September 2025</p>
+          <p>Spotting a crime in surveillance footage depends on movement over time, not on any single frame. I adapted the I3D video network in TensorFlow by adding a ConvLSTM, and trained it on footage from the UCF-Crime dataset.</p>
+          <p class="links">
+            <a href="https://ieeexplore.ieee.org/document/11304393">Read the paper</a>
+            <a href="https://github.com/AndresH1234/Crime_Detection">See the code</a>
+          </p>
+        </div>
+        <figure>
+          <figcaption>Adding the ConvLSTM raised test AUC from 0.64 to 0.73</figcaption>
+          <div class="bars">
+            <div class="bar"><span>I3D</span><i style="--v:.643"></i><b>0.64</b></div>
+            <div class="bar win"><span>I3D + ConvLSTM</span><i style="--v:.733"></i><b>0.73</b></div>
+          </div>
+          <table>
+            <thead><tr><th scope="col">On 65 held-out videos</th><th scope="col">I3D</th><th scope="col">+ ConvLSTM</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td>0.63</td><td>0.68</td></tr>
+              <tr><th scope="row">F1 score</th><td>0.63</td><td>0.68</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </article>
+    </section>
+
+    <section id="projects" class="block wrap">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <div class="text">
+          <h3>Sizing ETF positions by forecast risk</h3>
+          <p>A system that decides how much to hold in each of 11 ETFs from its forecast volatility and trend. It does not try to predict whether prices will rise.</p>
+          <p>I fixed the rules before looking at results, validated walk-forward and charged trading costs. The simple HAR model forecast volatility better than LightGBM and XGBoost, so it stayed.</p>
+          <p>The first six-month backtest lost 0.07% while cash gained. A frozen forward test runs until June 2027.</p>
+          <p class="meta">Python, LightGBM, XGBoost, Monte Carlo simulation</p>
+        </div>
+        <figure>
+          <figcaption>Volatility forecast error (QLIKE), walk-forward. Lower is better.</figcaption>
+          <div class="bars scale-low">
+            <div class="bar win"><span>HAR</span><i style="--v:.299"></i><b>0.299</b></div>
+            <div class="bar"><span>HAR + VIX</span><i style="--v:.302"></i><b>0.302</b></div>
+            <div class="bar"><span>LightGBM</span><i style="--v:.348"></i><b>0.348</b></div>
+            <div class="bar"><span>XGBoost</span><i style="--v:.349"></i><b>0.349</b></div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="project" id="music">
+        <div class="text">
+          <h3>Recognising musical notes and chords</h3>
+          <p>A convolutional network written in PyTorch and trained on Lightning AI that identifies which note or chord is being played from its audio.</p>
+          <p class="links"><a href="#name">Try the sound demo</a></p>
+          <p class="meta">Python, PyTorch, Lightning AI</p>
+        </div>
+        <figure class="chroma">
+          <figcaption>The twelve pitch classes, with C major lit</figcaption>
+          <ol aria-label="C major is made of C, E and G">
+            <li class="on">C</li><li>C♯</li><li>D</li><li>D♯</li><li class="on">E</li><li>F</li><li>F♯</li><li class="on">G</li><li>G♯</li><li>A</li><li>A♯</li><li>B</li>
+          </ol>
+        </figure>
+      </article>
+    </section>
+
+    <section id="experience" class="block wrap">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">Sep 2025 to now</p>
+          <div>
+            <h3>AI/ML Engineer, Datalysis</h3>
+            <p>Built two AI agents, one that generates dashboards and one that answers business questions from data. Trained and deployed XGBoost sales forecasts with production monitoring, on Azure provisioned with Terraform. Part-time since April 2026; I started there as an AI intern in March 2025.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Apr to Sep 2026</p>
+          <div>
+            <h3>Lead Database Administrator, SaliHub</h3>
+            <p>Designed the multi-tenant PostgreSQL data layer on Amazon RDS, and the AWS architecture for a calorie detection model that works from images.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jan to May 2025</p>
+          <div>
+            <h3>AI Master’s Assistant, Universidad San Francisco de Quito</h3>
+            <p>Ran a shared server with NVIDIA H200 and A100 GPUs, giving about 25 master’s students isolated accounts and Docker environments.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jul to Dec 2024</p>
+          <div>
+            <h3>Network intern, Universidad San Francisco de Quito</h3>
+            <p>Automated network fault search and diagnosis, cutting both from hours to a couple of minutes.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="education" class="block wrap">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <p class="when">2026 to 2027</p>
+          <div>
+            <h3>MSc Artificial Intelligence and Machine Learning</h3>
+            <p>University of Birmingham</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2020 to 2025</p>
+          <div>
+            <h3>BSc Computer Science Engineering</h3>
+            <p>Universidad San Francisco de Quito (USFQ)</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="mail"><a href="mailto:andres.herrerag4@gmail.com">andres.herrerag4@gmail.com</a></p>
+      <p class="links">
+        <a href="https://www.linkedin.com/in/andres-herrera-624521248/">LinkedIn</a>
+        <a href="https://github.com/AndresH1234">GitHub</a>
+      </p>
+      <p>Birmingham, United Kingdom. I speak Spanish, English and some Japanese.</p>
+    </div>
+  </footer>
+</body>
+</html>
