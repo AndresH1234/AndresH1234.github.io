@@ -5,13 +5,13 @@ Source of my portfolio site, <https://andresh1234.github.io/>: machine learning 
 Plain HTML, CSS and JavaScript with no build step.
 
 ```
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000 -d docs   # then open http://localhost:8000
 ```
 
 | File | Contents |
 |---|---|
-| `index.html` | All page content |
-| `styles.css` | Colours, type and layout |
-| `main.js` | The playable spectrogram |
+| `docs/index.html` | All page content |
+| `docs/styles.css` | Colours, type and layout |
+| `docs/main.js` | The playable spectrogram |
 
 The `Books`, `SecurityAlarm` and `Snakes And Ladders` folders are earlier coursework.
